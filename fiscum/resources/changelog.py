@@ -53,25 +53,25 @@ class Changelog:
 
     def alterados(
         self,
-        desde: Optional[str] = None,
-        uf: Optional[str] = None,
-        ncms: Optional[List[str]] = None,
+        cnpj: str,
+        uf: str,
+        limite: Optional[int] = None,
     ) -> Any:
         """Get products affected by recent changes.
 
         Args:
-            desde: Filter changes since date (ISO format).
-            uf: Filter by UF.
-            ncms: Filter by NCM codes.
+            cnpj: CNPJ of the partner (14 digits).
+            uf: UF code (2 letters).
+            limite: Optional max number of results.
 
         Returns:
-            List of altered products.
+            List of altered products with header and product list.
         """
-        body: Dict[str, Any] = {}
-        if desde is not None:
-            body["desde"] = desde
-        if uf is not None:
-            body["uf"] = uf
-        if ncms is not None:
-            body["ncms"] = ncms
+        dados = f"{cnpj}|{uf}"
+        if limite is not None:
+            dados = f"{dados}|{limite}"
+        body: Dict[str, Any] = {
+            "nomeServico": "ALTERADOS",
+            "dados": dados,
+        }
         return self._client.post("/v1/alterados", body)

@@ -152,7 +152,7 @@ client.calculos.municipio(
 client.changelog.listar(page=1, limit=20, uf="SP", desde="2024-01-01")
 
 # Produtos alterados
-client.changelog.alterados(desde="2024-01-01", uf="SP")
+client.changelog.alterados(cnpj="00000000000191", uf="SP", limite=50)
 ```
 
 ### Webhooks
@@ -161,7 +161,7 @@ client.changelog.alterados(desde="2024-01-01", uf="SP")
 # Inscrever webhook
 client.webhooks.subscribe(
     url="https://meusite.com.br/webhook",
-    eventos=["regra.icms.alterada", "regra.pis.alterada"],
+    eventos=["regra.icms.alterada", "regra.piscofins.alterada"],
     ufs=["SP", "MG"],
 )
 
@@ -203,13 +203,14 @@ client.ibpt.consultar("21011110", uf="SP")
 ```python
 # Métricas de uso
 client.conta.uso()
+client.conta.uso(periodo="2026-04")
 ```
 
 ### Autenticação
 
 ```python
 # Gerar nova API key (rotação)
-client.auth.gerar(nome="Chave produção")
+client.auth.gerar()
 
 # Revogar API key
 client.auth.revogar("key_abc123")

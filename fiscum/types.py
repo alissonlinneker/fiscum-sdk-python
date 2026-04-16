@@ -87,7 +87,7 @@ class DifalRequest(TypedDict, total=False):
     valor: float
     crt: int
     contribuinte: int
-    fcp: float
+    importado: bool
 
 
 class IcmsStRequest(TypedDict, total=False):
@@ -97,8 +97,6 @@ class IcmsStRequest(TypedDict, total=False):
     uf: str
     valor: float
     iva: float
-    cest: str
-    reducao_bc: float
 
 
 class TransparenciaFiscalRequest(TypedDict, total=False):
@@ -107,8 +105,6 @@ class TransparenciaFiscalRequest(TypedDict, total=False):
     ncm: str
     uf: str
     valor: float
-    gtin: str
-    descricao: str
 
 
 class MunicipioRequest(TypedDict, total=False):
@@ -118,6 +114,7 @@ class MunicipioRequest(TypedDict, total=False):
     uf: str
     municipio_ibge: str
     valor: float
+    tipo_servico: str
 
 
 # ---------------------------------------------------------------------------
@@ -125,12 +122,11 @@ class MunicipioRequest(TypedDict, total=False):
 # ---------------------------------------------------------------------------
 
 
-class AlteradosRequest(TypedDict, total=False):
+class AlteradosRequest(TypedDict):
     """POST /v1/alterados body."""
 
-    desde: str
-    uf: str
-    ncms: List[str]
+    nomeServico: str  # noqa: N815 — matches API field name
+    dados: str  # Format: "CNPJ|UF|LIMITE"
 
 
 # ---------------------------------------------------------------------------
@@ -171,8 +167,7 @@ class RegimeEspecialBuscarRequest(TypedDict, total=False):
 
     uf: str
     cnae: str
-    ncm: str
-    regime: str
+    tipo: str
 
 
 # ---------------------------------------------------------------------------
@@ -181,10 +176,9 @@ class RegimeEspecialBuscarRequest(TypedDict, total=False):
 
 
 class ApiKeyGerarRequest(TypedDict, total=False):
-    """POST /v1/auth/api-key/gerar body."""
+    """POST /v1/auth/api-key/gerar body — no body params required."""
 
-    nome: str
-    permissoes: List[str]
+    pass
 
 
 # ---------------------------------------------------------------------------

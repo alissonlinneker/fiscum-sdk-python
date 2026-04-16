@@ -22,7 +22,7 @@ class Calculos:
         valor: float,
         crt: int,
         contribuinte: int,
-        fcp: Optional[float] = None,
+        importado: Optional[bool] = None,
     ) -> Any:
         """Calculate DIFAL (Diferencial de Aliquota).
 
@@ -33,7 +33,7 @@ class Calculos:
             valor: Product value.
             crt: Tax regime code (1, 2, or 3).
             contribuinte: Whether the buyer is a contributor (0 or 1).
-            fcp: Optional FCP percentage.
+            importado: Optional flag indicating if the product is imported.
 
         Returns:
             DIFAL calculation breakdown.
@@ -46,8 +46,8 @@ class Calculos:
             "crt": crt,
             "contribuinte": contribuinte,
         }
-        if fcp is not None:
-            body["fcp"] = fcp
+        if importado is not None:
+            body["importado"] = importado
         return self._client.post("/v1/calcular/difal", body)
 
     def icms_st(
@@ -56,8 +56,6 @@ class Calculos:
         uf: str,
         valor: float,
         iva: float,
-        cest: Optional[str] = None,
-        reducao_bc: Optional[float] = None,
     ) -> Any:
         """Calculate ICMS-ST (Substituicao Tributaria).
 
@@ -66,8 +64,6 @@ class Calculos:
             uf: UF code.
             valor: Product value.
             iva: IVA-ST margin percentage.
-            cest: Optional CEST code.
-            reducao_bc: Optional base reduction percentage.
 
         Returns:
             ICMS-ST calculation breakdown.
@@ -78,10 +74,6 @@ class Calculos:
             "valor": valor,
             "iva": iva,
         }
-        if cest is not None:
-            body["cest"] = cest
-        if reducao_bc is not None:
-            body["reducao_bc"] = reducao_bc
         return self._client.post("/v1/calcular/icms-st", body)
 
     def transparencia_fiscal(
@@ -89,8 +81,6 @@ class Calculos:
         ncm: str,
         uf: str,
         valor: float,
-        gtin: Optional[str] = None,
-        descricao: Optional[str] = None,
     ) -> Any:
         """Calculate fiscal transparency (Lei 12.741 — De Olho no Imposto).
 
@@ -98,8 +88,6 @@ class Calculos:
             ncm: NCM code.
             uf: UF code.
             valor: Product value.
-            gtin: Optional GTIN.
-            descricao: Optional product description.
 
         Returns:
             Tax burden breakdown for consumer transparency.
@@ -109,10 +97,6 @@ class Calculos:
             "uf": uf,
             "valor": valor,
         }
-        if gtin is not None:
-            body["gtin"] = gtin
-        if descricao is not None:
-            body["descricao"] = descricao
         return self._client.post("/v1/calcular/transparencia-fiscal", body)
 
     def municipio(
@@ -121,6 +105,7 @@ class Calculos:
         uf: str,
         municipio_ibge: str,
         valor: float,
+        tipo_servico: Optional[str] = None,
     ) -> Any:
         """Calculate municipality-level taxes.
 
@@ -129,6 +114,7 @@ class Calculos:
             uf: UF code.
             municipio_ibge: IBGE municipality code.
             valor: Product value.
+            tipo_servico: Optional service type for ISS calculation.
 
         Returns:
             Municipality-level tax calculation.
@@ -139,4 +125,6 @@ class Calculos:
             "municipio_ibge": municipio_ibge,
             "valor": valor,
         }
+        if tipo_servico is not None:
+            body["tipo_servico"] = tipo_servico
         return self._client.post("/v1/calcular/municipio", body)

@@ -202,8 +202,8 @@ class BaseClient:
         except (json.JSONDecodeError, ValueError):
             pass
 
-        message = body.get("message") or body.get("error") or body_raw or str(exc)
-        code = body.get("code")
+        message = body.get("erro") or body.get("message") or body.get("error") or body_raw or str(exc)
+        code = body.get("codigo") or body.get("code")
 
         if status in (401, 403):
             raise FiscumAuthError(

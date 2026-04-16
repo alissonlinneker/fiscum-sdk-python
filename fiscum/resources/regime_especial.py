@@ -18,16 +18,14 @@ class RegimeEspecial:
         self,
         uf: str,
         cnae: Optional[str] = None,
-        ncm: Optional[str] = None,
-        regime: Optional[str] = None,
+        tipo: Optional[str] = None,
     ) -> Any:
         """Search for special tax regimes.
 
         Args:
             uf: UF code (required).
             cnae: Optional CNAE code filter.
-            ncm: Optional NCM code filter.
-            regime: Optional regime type filter.
+            tipo: Optional regime type filter.
 
         Returns:
             List of matching special regimes.
@@ -35,8 +33,6 @@ class RegimeEspecial:
         body: dict[str, Any] = {"uf": uf}
         if cnae is not None:
             body["cnae"] = cnae
-        if ncm is not None:
-            body["ncm"] = ncm
-        if regime is not None:
-            body["regime"] = regime
+        if tipo is not None:
+            body["tipo"] = tipo
         return self._client.post("/v1/regime-especial/buscar", body)
