@@ -161,6 +161,9 @@ class BaseClient:
         headers: Dict[str, str],
         data: Optional[bytes],
     ) -> Any:
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme not in ("http", "https"):
+            raise ValueError(f"URL scheme not allowed: {parsed.scheme}")
         req = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
             with urllib.request.urlopen(
