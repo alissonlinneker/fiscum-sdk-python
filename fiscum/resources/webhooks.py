@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, List
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 if TYPE_CHECKING:
     from fiscum.client import BaseClient
@@ -18,22 +18,23 @@ class Webhooks:
         self,
         url: str,
         eventos: List[str],
-        ufs: List[str],
+        ufs: Optional[List[str]] = None,
     ) -> Any:
         """Subscribe to webhook notifications.
 
         Args:
             url: The callback URL for webhook delivery.
             eventos: List of event types to subscribe to.
-            ufs: List of UF codes to filter events.
+            ufs: Optional list of UF codes to filter events. When omitted,
+                notifications are delivered for every UF (matches the API default).
 
         Returns:
             Created webhook subscription details.
         """
-        return self._client.post(
-            "/v1/webhooks/subscribe",
-            {"url": url, "eventos": eventos, "ufs": ufs},
-        )
+        payload: Dict[str, Any] = {"url": url, "eventos": eventos}
+        if ufs is not None:
+            payload["ufs"] = ufs
+        return self._client.post("/v1/webhooks/subscribe", payload)
 
     def listar(self) -> Any:
         """List all active webhook subscriptions.
