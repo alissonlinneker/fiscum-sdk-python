@@ -15,6 +15,12 @@ from fiscum.exceptions import (
     FiscumValidationError,
 )
 from fiscum.fiscum import Fiscum
+from fiscum.resources.portarias import (
+    ListPortariasResponse,
+    Portaria,
+    PortariaDetalhe,
+    PortariaNcmAfetado,
+)
 
 __all__ = [
     "Fiscum",
@@ -24,6 +30,10 @@ __all__ = [
     "FiscumRateLimitError",
     "FiscumTimeoutError",
     "FiscumValidationError",
+    "Portaria",
+    "PortariaDetalhe",
+    "PortariaNcmAfetado",
+    "ListPortariasResponse",
 ]
 
 __version__ = "1.0.0"

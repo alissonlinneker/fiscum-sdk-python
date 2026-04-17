@@ -12,6 +12,7 @@ from fiscum.resources.conta import Conta
 from fiscum.resources.gtin import Gtin
 from fiscum.resources.ibpt import Ibpt
 from fiscum.resources.ncm import Ncm
+from fiscum.resources.portarias import Portarias
 from fiscum.resources.produto import Produto
 from fiscum.resources.regime_especial import RegimeEspecial
 from fiscum.resources.regras_fiscais import RegrasFiscais
@@ -69,6 +70,7 @@ class Fiscum:
         self.regime_especial = RegimeEspecial(self._client)
         self.ibpt = Ibpt(self._client)
         self.conta = Conta(self._client)
+        self.portarias = Portarias(self._client)
 
     # ------------------------------------------------------------------
     # Top-level convenience methods
