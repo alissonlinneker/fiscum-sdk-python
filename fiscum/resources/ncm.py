@@ -21,7 +21,14 @@ class Ncm:
             ncm: The NCM code (8 digits).
 
         Returns:
-            NCM details including description and classifications.
+            NCM details including description, TIPI, CEST and ``atributos``.
+
+            The ``atributos`` field contains official Siscomex CADA attributes
+            grouped by modality and has the shape
+            :class:`fiscum.types.NcmAtributos` —
+            ``{"IMPORTACAO": [NcmAtributo, ...], "EXPORTACAO": [...]}``.
+            When the ``ncm_atributos`` seed does not yet cover the code, both
+            lists come back empty.
         """
         return self._client.get(f"/v1/ncm/{ncm}")
 

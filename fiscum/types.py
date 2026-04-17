@@ -62,6 +62,33 @@ class NcmSugerirRequest(TypedDict):
     descricao: str
 
 
+class NcmAtributo(TypedDict, total=False):
+    """Atributo oficial do Siscomex (CADA) vinculado a um NCM.
+
+    Exposto em ``GET /v1/ncm/{ncm}`` via ``atributos.IMPORTACAO`` /
+    ``atributos.EXPORTACAO``. Campos opcionais podem vir ``None`` quando a
+    fonte Siscomex não preenche o dado.
+    """
+
+    codigo: str
+    nome: str
+    obrigatorio: bool
+    formaPreenchimento: Optional[str]  # noqa: N815 — matches API field name
+    dominio: Any
+    fundamentoLegal: Optional[str]  # noqa: N815 — matches API field name
+
+
+class NcmAtributos(TypedDict):
+    """Atributos Siscomex CADA agrupados por modalidade.
+
+    Quando o seed da tabela ``ncm_atributos`` ainda não cobre o NCM, ambas
+    as listas chegam vazias.
+    """
+
+    IMPORTACAO: List[NcmAtributo]
+    EXPORTACAO: List[NcmAtributo]
+
+
 # ---------------------------------------------------------------------------
 # GTIN
 # ---------------------------------------------------------------------------
